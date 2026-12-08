@@ -1,0 +1,143 @@
+{
+  "image": "00029u",
+  "models": {
+    "translation": {
+      "name": "Сдвиг",
+      "panels": [
+        {
+          "index": 0,
+          "name": "top",
+          "channel": "B",
+          "is_reference": false,
+          "estimated": true,
+          "parameters": {
+            "tx": -14.4,
+            "ty": -90.3
+          },
+          "fit_rmse_px": 8.003124389886732
+        },
+        {
+          "index": 1,
+          "name": "middle",
+          "channel": "G",
+          "is_reference": true,
+          "estimated": false,
+          "parameters": {
+            "tx": 0.0,
+            "ty": 0.0
+          }
+        },
+        {
+          "index": 2,
+          "name": "bottom",
+          "channel": "R",
+          "is_reference": false,
+          "estimated": true,
+          "parameters": {
+            "tx": 18.9,
+            "ty": 47.9
+          },
+          "fit_rmse_px": 1.7832554500126785
+        }
+      ]
+    },
+    "similarity": {
+      "name": "Сдвиг + масштаб + поворот",
+      "panels": [
+        {
+          "index": 0,
+          "name": "top",
+          "channel": "B",
+          "is_reference": false,
+          "estimated": true,
+          "parameters": {
+            "tx": -17.616064085980394,
+            "ty": -86.3556976199801,
+            "scale": 0.9995756701494048,
+            "theta": -0.002365475174349545
+          },
+          "fit_rmse_px": 7.597300747460113
+        },
+        {
+          "index": 1,
+          "name": "middle",
+          "channel": "G",
+          "is_reference": true,
+          "estimated": false,
+          "parameters": {
+            "tx": 0.0,
+            "ty": 0.0,
+            "scale": 1.0,
+            "theta": 0.0
+          }
+        },
+        {
+          "index": 2,
+          "name": "bottom",
+          "channel": "R",
+          "is_reference": false,
+          "estimated": true,
+          "parameters": {
+            "tx": 19.991703736692447,
+            "ty": 45.18431342463721,
+            "scale": 1.0006373199947636,
+            "theta": 0.0013230707194164817
+          },
+          "fit_rmse_px": 0.9047524136869504
+        }
+      ]
+    },
+    "projective": {
+      "name": "Проективное",
+      "panels": [
+        {
+          "index": 0,
+          "name": "top",
+          "channel": "B",
+          "is_reference": false,
+          "estimated": true,
+          "parameters": {
+            "tx": -17.682557615342795,
+            "ty": -64.02706148223109,
+            "scale": 0.9770735425822347,
+            "theta": -0.0077489734652554,
+            "g": -4.269662852546706e-06,
+            "h": -4.696979345793936e-06
+          },
+          "fit_rmse_px": 6.173309093162424
+        },
+        {
+          "index": 1,
+          "name": "middle",
+          "channel": "G",
+          "is_reference": true,
+          "estimated": false,
+          "parameters": {
+            "tx": 0.0,
+            "ty": 0.0,
+            "scale": 1.0,
+            "theta": 0.0,
+            "g": 0.0,
+            "h": 0.0
+          }
+        },
+        {
+          "index": 2,
+          "name": "bottom",
+          "channel": "R",
+          "is_reference": false,
+          "estimated": true,
+          "parameters": {
+            "tx": 19.91158643261681,
+            "ty": 45.08816791102144,
+            "scale": 1.0012993306878752,
+            "theta": 0.0013288704468148085,
+            "g": 2.7166535123228175e-08,
+            "h": 3.545262031617319e-07
+          },
+          "fit_rmse_px": 0.8769485417889356
+        }
+      ]
+    }
+  }
+}

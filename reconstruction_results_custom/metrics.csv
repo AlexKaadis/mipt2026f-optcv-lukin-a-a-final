@@ -1,0 +1,13 @@
+﻿Тип,Скан,Критерий,"Ошибка B, px","Ошибка R, px","Средняя ошибка, px",MAE RGB,"PSNR RGB, dB","Шаг выборки, px",Точек для L1/MI,Результат
+synthetic,image1_jpg_similarity_000,L1,0.11012421905410777,0.08907205540979299,0.09959813723195038,3.3120718002319336,31.03078889932061,4,36895,reconstruction_results_custom\synthetic_image1_jpg_similarity_000_l1.png
+synthetic,image1_jpg_similarity_000,MI,0.06761009722118749,0.05546563940988369,0.06153786831553559,3.2979538440704346,31.05424402067818,4,36895,reconstruction_results_custom\synthetic_image1_jpg_similarity_000_mi.png
+synthetic,image2_jpg_similarity_000,L1,20.788146571530802,0.9416066383608018,10.864876604945803,12.768083572387695,17.930837056793536,8,46046,reconstruction_results_custom\synthetic_image2_jpg_similarity_000_l1.png
+synthetic,image2_jpg_similarity_000,MI,0.13643885545979556,1.2139773990366716,0.6752081272482335,6.578015327453613,24.70432788277858,8,46046,reconstruction_results_custom\synthetic_image2_jpg_similarity_000_mi.png
+real,00029u,L1,10.55605888132294,0.6532735907855143,5.604666236054227,,,14,47235,reconstruction_results_custom\real_00029u_l1.png
+real,00029u,MI,10.547090324387488,0.8550662357234018,5.701078280055445,,,14,47235,reconstruction_results_custom\real_00029u_mi.png
+real,00458u,L1,1.8377023077406724,1.5613987609292763,1.6995505343349744,,,14,48144,reconstruction_results_custom\real_00458u_l1.png
+real,00458u,MI,1.3456486069426483,1.4684172019827326,1.4070329044626906,,,14,48144,reconstruction_results_custom\real_00458u_mi.png
+real,00757v,L1,0.671081116734203,0.24346605272532473,0.45727358472976387,,,3,11716,reconstruction_results_custom\real_00757v_l1.png
+real,00757v,MI,0.6953059586627894,0.416573485097233,0.5559397218800113,,,3,11716,reconstruction_results_custom\real_00757v_mi.png
+real,image1_synthetic,L1,0.0,0.08125209699037594,0.04062604849518797,,,4,32340,reconstruction_results_custom\real_image1_synthetic_l1.png
+real,image1_synthetic,MI,0.0,0.0,0.0,,,4,32340,reconstruction_results_custom\real_image1_synthetic_mi.png

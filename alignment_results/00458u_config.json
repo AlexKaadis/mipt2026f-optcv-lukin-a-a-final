@@ -1,0 +1,55 @@
+{
+  "image": "00458u",
+  "image_path": "00458u.tif",
+  "scan_size": {
+    "width": 3741,
+    "height": 9715
+  },
+  "bounds": [
+    3231,
+    6470
+  ],
+  "panels": [
+    {
+      "index": 0,
+      "name": "top",
+      "channel": "B",
+      "y_start": 0,
+      "y_end": 3231,
+      "width": 3741,
+      "height": 3231
+    },
+    {
+      "index": 1,
+      "name": "middle",
+      "channel": "G",
+      "y_start": 3231,
+      "y_end": 6470,
+      "width": 3741,
+      "height": 3239
+    },
+    {
+      "index": 2,
+      "name": "bottom",
+      "channel": "R",
+      "y_start": 6470,
+      "y_end": 9715,
+      "width": 3741,
+      "height": 3245
+    }
+  ],
+  "reference_index": 1,
+  "output_size": {
+    "width": 3741,
+    "height": 3239
+  },
+  "coordinate_system": "local_panel_xy_pixels",
+  "transform_direction": "source_panel_to_reference_panel",
+  "theta_unit": "radians",
+  "bounds_convention": "y_start_inclusive_y_end_exclusive",
+  "parameterization": {
+    "translation": "x'=x+tx; y'=y+ty",
+    "similarity": "x'=scale*(cos(theta)*x-sin(theta)*y)+tx; y'=scale*(sin(theta)*x+cos(theta)*y)+ty",
+    "projective": "d=g*x+h*y+1; x'=(scale*(cos(theta)*x-sin(theta)*y)+tx)/d; y'=(scale*(sin(theta)*x+cos(theta)*y)+ty)/d"
+  }
+}
