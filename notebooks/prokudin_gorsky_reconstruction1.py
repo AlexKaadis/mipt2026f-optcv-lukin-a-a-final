@@ -19,15 +19,15 @@ def _():
 
 @app.cell
 def _(Path):
-    synthetic_dir = Path("generated_dataset")
-    real_dir = Path("alignment_results")
-    real_scans_dir = Path(".")
-    output_dir = Path("reconstruction_results_custom")
+    project_root = Path(__file__).resolve().parent.parent
+    synthetic_dir = project_root / "generated_dataset"
+    real_dir = project_root / "alignment_results"
+    real_scans_dir = project_root / "scans"
+    output_dir = project_root / "reconstruction_results_custom"
 
     source_mode = "both"  # "synthetic", "real", "both"
     max_samples = None
 
-    # pixel_step — шаг выборки пикселей при расчёте ошибки
     pixel_step = 3
 
     max_registration_pixels = 50_000
@@ -38,7 +38,7 @@ def _(Path):
     max_angle_degrees = 3.0
     mi_bins = 24
     overlap_threshold = 0.65
-    real_trim_percent = 6.0  # Только маска; координаты частей скана не меняются
+    real_trim_percent = 6.0
     return (
         max_angle_degrees,
         max_function_evaluations,
@@ -66,10 +66,10 @@ def _(Path, json):
             return json.load(file)
 
     def find_scan(image_path, config_path, real_scans_dir):
-        path = Path(image_path)
+        path = Path(image_path.replace("\\", "/"))
         candidates = [
-            path, config_path.parent / path, config_path.parent.parent / path,
-            real_scans_dir / path, real_scans_dir / path.name,
+            real_scans_dir / path.name, real_scans_dir.parent / path,
+            config_path.parent / path, path,
         ]
         for candidate in candidates:
             if candidate.is_file():
@@ -308,7 +308,6 @@ def _(make_registration_data, np, registration_loss, to_params):
         def objective(z):
             return registration_loss(data, z, criterion, mi_bins, overlap_threshold)[0]
 
-        # Начальное приближение: проверяем девять вариантов сдвига.
         x_step = max(2.0, width * 0.01)
         y_step = max(2.0, height * 0.02)
         starts = [np.array([x, y, 0.0, 0.0], dtype=np.float64)
@@ -318,9 +317,7 @@ def _(make_registration_data, np, registration_loss, to_params):
         start_loss = objective(z0)
         history = [{"iteration": 0, "loss": float(start_loss)}]
 
-        # метод Нелдера — Мида (симплекс из n+1 точек).
-        # Все вычисления функции потерь идут на одной и той же сетке пикселей.
-        # Разные единицы параметров учитываем размером начального симплекса.
+        # метод Нелдера — Мида (симплекс из n+1 точек). Все вычисления функции потерь идут на одной и той же сетке пикселей. Разные единицы параметров учитываем размером начального симплекса.
         initial_steps = np.array([x_step, y_step, 0.5, 0.3])
         simplex = [z0.copy()]
         for i, step in enumerate(initial_steps):
@@ -450,9 +447,10 @@ def _(Path, cv2, np, similarity_points):
         name = sample["gt"].get("original_image")
         if not name:
             return None
-        path = Path(name)
-        candidates = [path, sample["scan_path"].parent / path,
-                      sample["scan_path"].parent.parent / path]
+        path = Path(name.replace("\\", "/"))
+        project_root = sample["scan_path"].parent.parent
+        candidates = [project_root / "rgb_images" / path.name,
+                      project_root / path, sample["scan_path"].parent / path, path]
         for candidate in candidates:
             if candidate.is_file():
                 return cv2.imread(str(candidate), cv2.IMREAD_COLOR)
@@ -554,6 +552,13 @@ def _(
     samples,
 ):
     output_dir.mkdir(parents=True, exist_ok=True)
+
+    def portable_path(path):
+        try:
+            return path.resolve().relative_to(output_dir.parent).as_posix()
+        except ValueError:
+            return str(path)
+
     metric_rows = []
     results = {}
     failed = []
@@ -604,9 +609,9 @@ def _(
                     "theta_unit": "radians", "reference_index": 1,
                     "bounds": bounds,
                     "scan_size": {"width": int(scan.shape[1]), "height": int(scan.shape[0])},
-                    "input_scan": str(sample["scan_path"]),
-                    "input_config": str(sample["config_path"]),
-                    "input_gt": str(sample["gt_path"]),
+                    "input_scan": portable_path(sample["scan_path"]),
+                    "input_config": portable_path(sample["config_path"]),
+                    "input_gt": portable_path(sample["gt_path"]),
                     "estimated_parameters": {
                         channel: dict(zip(["tx", "ty", "scale", "theta"], values))
                         for channel, values in zip("BGR", params)
@@ -616,8 +621,8 @@ def _(
                     "optimizer_report": optimization_info,
                     "comparison_with_gt": errors,
                     "comparison_with_original_rgb": rgb_metrics,
-                    "output_color": str(image_path),
-                    "output_valid_mask": str(mask_path),
+                    "output_color": portable_path(image_path),
+                    "output_valid_mask": portable_path(mask_path),
                 }
                 metric_rows.append({
                     "Тип": sample["kind"], "Скан": sample["name"],
@@ -630,7 +635,7 @@ def _(
                     "PSNR RGB, dB": rgb_metrics["rgb_psnr_db"],
                     "Шаг выборки, px": sampling_info["B"]["pixel_step"],
                     "Точек для L1/MI": sampling_info["B"]["sample_count"],
-                    "Результат": str(image_path),
+                    "Результат": portable_path(image_path),
                 })
                 key = (sample["kind"], sample["name"])
                 if len(results) < 2 or key in results:

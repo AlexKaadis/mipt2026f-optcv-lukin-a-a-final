@@ -19,8 +19,9 @@ def _():
 
 @app.cell
 def _(Path):
-    input_dir = Path("rgb_images")
-    output_dir = Path("generated_dataset")
+    project_root = Path(__file__).resolve().parent.parent
+    input_dir = project_root / "rgb_images"
+    output_dir = project_root / "generated_dataset"
 
     models = ["Сдвиг", "Сдвиг + масштаб + поворот", "Проективное"]
     model_filenames = {
@@ -33,9 +34,8 @@ def _(Path):
     seed = 42
     reference_index = 1  # Средняя экспозиция (G) остаётся без случайного преобразования
     frame_value = 0  # 0 — чёрная рамка, 255 — белая рамка
-    noise_sigma = 0.0  # Стандартное отклонение шума, 0 — без шума
+    noise_sigma = 0.0
 
-    # Отступы содержимого каждого кадра: в % от ширины скана / высоты части скана.
     margins_percent = {
         "left": 3.0,
         "right": 3.0,
@@ -43,7 +43,6 @@ def _(Path):
         "bottom": 3.0,
     }
 
-    # Диапазоны небольших случайных геометрических искажений.
     geometry_config = {
         "max_shift_percent": 1.0,
         "max_scale_change_percent": 1.0,
@@ -111,7 +110,6 @@ def _(cv2, np, transform_points):
         scale_change = geometry_config["max_scale_change_percent"] / 100.0
         max_angle = np.deg2rad(geometry_config["max_angle_degrees"])
         projective_fraction = geometry_config["max_projective_fraction"]
-
         tx = 0.0 if fixed else rng.uniform(-shift * width, shift * width)
         ty = 0.0 if fixed else rng.uniform(-shift * height, shift * height)
         if model == "Сдвиг":
@@ -129,14 +127,9 @@ def _(cv2, np, transform_points):
         raise ValueError(f"Неизвестная модель: {model}")
 
     def get_original_quad(width, height, content_width, content_height, params, model):
-        # Масштаб 1 соответствует одному пикселю скана на один пиксель оригинала.
-        # Размер области меньше оригинала благодаря отступам рамки.
         x_half = (content_width - 1) / 2.0
         y_half = (content_height - 1) / 2.0
         centered_points = get_rectangle(-x_half, -y_half, x_half, y_half)
-
-        # Переносим геометрическую модель в центр RGB, чтобы маленькие tx, ty и theta
-        # не уводили углы исходного кадра за границы изображения.
         original_points = transform_points(params, centered_points, model)
         original_points += np.array([(width - 1) / 2.0, (height - 1) / 2.0])
         return centered_points, original_points
@@ -196,19 +189,9 @@ def _(cv2, get_rectangle, np, sample_original_quad):
             raise ValueError("Ожидается 8-битное изображение (uint8).")
         if frame_value not in (0, 255):
             raise ValueError("Цвет рамки должен быть 0 или 255.")
-        if noise_sigma < 0:
-            raise ValueError("noise_sigma должен быть неотрицательным.")
         if reference_index not in (0, 1, 2):
             raise ValueError("reference_index должен быть равен 0, 1 или 2.")
-
         height, width = image.shape[:2]
-        if min(width, height) < 32:
-            raise ValueError("Для генерации требуется изображение минимум 32x32 пикселя.")
-        for name, percent in margins_percent.items():
-            if not 0 <= percent < 40:
-                raise ValueError(f"Некорректный отступ {name}: {percent}%")
-
-        # Три кадра одинаковой высоты. Две линии разреза имеют y = H и y = 2H.
         scan = np.full((3 * height, width), frame_value, dtype=np.uint8)
         left = round(width * margins_percent["left"] / 100.0)
         right = round(width * margins_percent["right"] / 100.0)
@@ -240,8 +223,6 @@ def _(cv2, get_rectangle, np, sample_original_quad):
                 fixed=panel_index == reference_index,
             )
 
-            # Локальный прямоугольник кадра на скане -> четырёхугольник в RGB.
-            # Матрица нужна только OpenCV для интерполяции; в GT сохраняем лишь пары углов.
             local_quad = get_rectangle(0, 0, content_width - 1, content_height - 1)
             matrix = cv2.getPerspectiveTransform(
                 local_quad.astype(np.float32), original_quad.astype(np.float32)
@@ -298,7 +279,6 @@ def _(
     geometry_config,
     input_dir,
     json,
-    manifest,
     margins_percent,
     model_filenames,
     models,
@@ -318,7 +298,6 @@ def _(
     )
     rng = np.random.default_rng(seed)
     rows = []
-
     for image_path in image_paths:
         image_bgr = cv2.imread(str(image_path), cv2.IMREAD_COLOR)
         if image_bgr is None:
@@ -326,7 +305,6 @@ def _(
             continue
         image = cv2.cvtColor(image_bgr, cv2.COLOR_BGR2RGB)
         image_name = f"{image_path.stem}_{image_path.suffix.lower().lstrip('.')}"
-
         for model in models:
             for sample_index in range(samples_per_model):
                 scan, gt, config = generate_scan(
@@ -343,10 +321,9 @@ def _(
                 scan_path = output_dir / f"{name}_scan.png"
                 gt_path = output_dir / f"{name}_gt.json"
                 config_path = output_dir / f"{name}_config.json"
-
                 if not cv2.imwrite(str(scan_path), scan):
                     raise OSError(f"Не удалось сохранить {scan_path}")
-                gt["original_image"] = str(image_path)
+                gt["original_image"] = image_path.relative_to(input_dir.parent).as_posix()
                 with gt_path.open("w", encoding="utf-8") as file:
                     json.dump(gt, file, ensure_ascii=False, indent=2)
                 with config_path.open("w", encoding="utf-8") as file:
@@ -360,9 +337,8 @@ def _(
                         "Конфиг": str(config_path),
                     }
                 )
-
     print(f"Исходных RGB-изображений: {len(image_paths)}")
-    print(f"Создано сканов: {len(manifest)}")
+    print(f"Создано сканов: {len(rows)}")
     print(f"Результаты сохранены в папку: {output_dir.resolve()}")
     if not image_paths:
         print(f"Добавьте RGB-изображения в папку: {input_dir.resolve()}")

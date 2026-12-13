@@ -15,9 +15,9 @@
       "width": 1000,
       "height": 2001
     },
-    "input_scan": "image1_synthetic.png",
-    "input_config": "alignment_results\\image1_synthetic_config.json",
-    "input_gt": "alignment_results\\image1_synthetic_gt.json",
+    "input_scan": "scans/image1_synthetic.png",
+    "input_config": "alignment_results/image1_synthetic_config.json",
+    "input_gt": "alignment_results/image1_synthetic_gt.json",
     "estimated_parameters": {
       "B": {
         "tx": 0.0,
@@ -742,8 +742,8 @@
       "rgb_mae": null,
       "rgb_psnr_db": null
     },
-    "output_color": "reconstruction_results_custom\\real_image1_synthetic_l1.png",
-    "output_valid_mask": "reconstruction_results_custom\\real_image1_synthetic_l1_mask.png"
+    "output_color": "reconstruction_results_custom/real_image1_synthetic_l1.png",
+    "output_valid_mask": "reconstruction_results_custom/real_image1_synthetic_l1_mask.png"
   },
   "mi": {
     "criterion": "mi",
@@ -761,9 +761,9 @@
       "width": 1000,
       "height": 2001
     },
-    "input_scan": "image1_synthetic.png",
-    "input_config": "alignment_results\\image1_synthetic_config.json",
-    "input_gt": "alignment_results\\image1_synthetic_gt.json",
+    "input_scan": "scans/image1_synthetic.png",
+    "input_config": "alignment_results/image1_synthetic_config.json",
+    "input_gt": "alignment_results/image1_synthetic_gt.json",
     "estimated_parameters": {
       "B": {
         "tx": 0.0,
@@ -1672,7 +1672,7 @@
       "rgb_mae": null,
       "rgb_psnr_db": null
     },
-    "output_color": "reconstruction_results_custom\\real_image1_synthetic_mi.png",
-    "output_valid_mask": "reconstruction_results_custom\\real_image1_synthetic_mi_mask.png"
+    "output_color": "reconstruction_results_custom/real_image1_synthetic_mi.png",
+    "output_valid_mask": "reconstruction_results_custom/real_image1_synthetic_mi_mask.png"
   }
 }

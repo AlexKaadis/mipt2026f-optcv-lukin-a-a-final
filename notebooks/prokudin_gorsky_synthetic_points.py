@@ -16,20 +16,17 @@ def _():
 
 @app.cell
 def _(Path):
-    rgb_path = Path("rgb_images/image1.jpg")
-    output_dir = Path(".")
+    project_root = Path(__file__).resolve().parent.parent
+    rgb_path = project_root / "rgb_images" / "image1.jpg"
+    output_dir = project_root / "scans"
     required_points = 20
-
-    # Параметры детектора Ши — Томаси.
     max_candidates = 1500  # На каждом канале отдельно
     quality_level = 0.005  # Доля максимального отклика детектора
     detector_min_distance = 4  # Минимальное расстояние между углами одного канала, px
     block_size = 3
-
     tolerance = 4.0  # Радиус согласования углов между каналами, px
     border_margin = 20  # Отступ от края каждого кадра, px
     min_spacing = 0.0  # Дополнительное жёсткое ограничение расстояния между группами, px
-
     annotation_mode = "exact"
     return (
         annotation_mode,
@@ -49,12 +46,7 @@ def _(Path):
 @app.cell
 def _(border_margin, cv2, np, rgb_path):
     image = cv2.imread(str(rgb_path), cv2.IMREAD_COLOR)
-    if image is None:
-        raise OSError(f"Не удалось прочитать RGB: {rgb_path}")
     height, width = image.shape[:2]
-    if border_margin < 0 or min(height, width) <= 2 * border_margin + 2:
-        raise ValueError("Слишком большой border_margin для этого изображения")
-
     panels = list(cv2.split(image))
     channel_names = ["B", "G", "R"]
     bounds = (height, 2 * height)
@@ -206,11 +198,6 @@ def _(
     else:
         raise ValueError("annotation_mode должен быть exact или detected")
     print(f"Выбрано троек: {len(points_local)} из {required_points}")
-    if len(points_local) < required_points:
-        print("Недостаточно точек: уменьшите quality_level, border_margin или min_spacing, "
-              "увеличьте tolerance или max_candidates. CSV не будет сохранён.")
-    if len(points_local) < 4:
-        print("Внимание: для надёжной оценки всех моделей рекомендуется не менее 4 разнесённых точек.")
     if len(points_local) > 1:
         _xy = points_local[:, 1, :]
         _dist = np.linalg.norm(_xy[:, None, :] - _xy[None, :, :], axis=2)

@@ -1,6 +1,6 @@
 {
   "image": "image1_synthetic",
-  "image_path": "image1_synthetic.png",
+  "image_path": "scans/image1_synthetic.png",
   "scan_size": {
     "width": 1000,
     "height": 2001

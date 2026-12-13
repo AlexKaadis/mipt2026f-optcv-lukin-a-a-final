@@ -15,9 +15,9 @@
       "width": 1000,
       "height": 2001
     },
-    "input_scan": "generated_dataset\\image1_jpg_similarity_000_scan.png",
-    "input_config": "generated_dataset\\image1_jpg_similarity_000_config.json",
-    "input_gt": "generated_dataset\\image1_jpg_similarity_000_gt.json",
+    "input_scan": "generated_dataset/image1_jpg_similarity_000_scan.png",
+    "input_config": "generated_dataset/image1_jpg_similarity_000_config.json",
+    "input_gt": "generated_dataset/image1_jpg_similarity_000_gt.json",
     "estimated_parameters": {
       "B": {
         "tx": -7.464942543110046,
@@ -974,8 +974,8 @@
       "rgb_mae": 3.3120718002319336,
       "rgb_psnr_db": 31.03078889932061
     },
-    "output_color": "reconstruction_results_custom\\synthetic_image1_jpg_similarity_000_l1.png",
-    "output_valid_mask": "reconstruction_results_custom\\synthetic_image1_jpg_similarity_000_l1_mask.png"
+    "output_color": "reconstruction_results_custom/synthetic_image1_jpg_similarity_000_l1.png",
+    "output_valid_mask": "reconstruction_results_custom/synthetic_image1_jpg_similarity_000_l1_mask.png"
   },
   "mi": {
     "criterion": "mi",
@@ -993,9 +993,9 @@
       "width": 1000,
       "height": 2001
     },
-    "input_scan": "generated_dataset\\image1_jpg_similarity_000_scan.png",
-    "input_config": "generated_dataset\\image1_jpg_similarity_000_config.json",
-    "input_gt": "generated_dataset\\image1_jpg_similarity_000_gt.json",
+    "input_scan": "generated_dataset/image1_jpg_similarity_000_scan.png",
+    "input_config": "generated_dataset/image1_jpg_similarity_000_config.json",
+    "input_gt": "generated_dataset/image1_jpg_similarity_000_gt.json",
     "estimated_parameters": {
       "B": {
         "tx": -7.411673238128099,
@@ -1964,7 +1964,7 @@
       "rgb_mae": 3.2979538440704346,
       "rgb_psnr_db": 31.05424402067818
     },
-    "output_color": "reconstruction_results_custom\\synthetic_image1_jpg_similarity_000_mi.png",
-    "output_valid_mask": "reconstruction_results_custom\\synthetic_image1_jpg_similarity_000_mi_mask.png"
+    "output_color": "reconstruction_results_custom/synthetic_image1_jpg_similarity_000_mi.png",
+    "output_valid_mask": "reconstruction_results_custom/synthetic_image1_jpg_similarity_000_mi_mask.png"
   }
 }

@@ -17,8 +17,9 @@ def _():
 
 @app.cell
 def _(Path, json):
-    gt_dir = Path("alignment_results")
-    scans_dir = Path(".")
+    project_root = Path(__file__).resolve().parent.parent
+    gt_dir = project_root / "alignment_results"
+    scans_dir = project_root / "scans"
     models = ["Сдвиг", "Сдвиг + масштаб + поворот", "Проективное"]
     datasets = {}
     for _gt_path in sorted(gt_dir.glob("*_gt.json")):
@@ -40,11 +41,12 @@ def _(Path, json):
                 raise ValueError("Неизвестное направление преобразования")
             if _config["theta_unit"] != "radians":
                 raise ValueError("Угол должен задаваться в радианах")
-            _path = Path(_config["image_path"])
+            _path = Path(_config["image_path"].replace("\\", "/"))
             _candidates = [
-                _path, scans_dir / _path, scans_dir / _path.name,
+                scans_dir / _path.name,
+                project_root / _path,
                 _config_path.parent / _path,
-                _config_path.parent.parent / _path,
+                _path,
             ]
             _image_path = next((_p for _p in _candidates if _p.is_file()), None)
             if _image_path is None:
@@ -100,7 +102,7 @@ def _(np):
 def _(Path, cv2, datasets, get_matrix, models, np):
     results = {}
     processed_names = []
-    output_dir = Path("gt_application_results")
+    output_dir = Path(__file__).resolve().parent.parent / "gt_application_results"
     output_dir.mkdir(exist_ok=True)
     model_names = {
         "Сдвиг": ("translation", ["tx", "ty"]),
@@ -191,12 +193,10 @@ def _(Path, cv2, datasets, get_matrix, models, np):
 def _(cv2, models, plt, processed_names, results):
     for _image_name in processed_names:
         fig, axes = plt.subplots(1, len(models), figsize=(18, 6))
-
         for axis, _model in zip(axes, models):
             axis.imshow(cv2.cvtColor(results[_image_name][_model], cv2.COLOR_BGR2RGB))
             axis.set_title(_model)
             axis.axis("off")
-
         fig.suptitle(f"{_image_name}: применение готового GT")
         fig.tight_layout()
         plt.show()

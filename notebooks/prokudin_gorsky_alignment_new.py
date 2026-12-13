@@ -20,7 +20,7 @@ def _():
 
 @app.cell
 def _(Path, csv, np):
-    scans_dir = Path(".")
+    scans_dir = Path(__file__).resolve().parent.parent / "scans"
     scan_bounds = {
         "00458u": (3231, 6470),
         "00757v": (335, 678),
@@ -302,7 +302,7 @@ def _(
     metric_rows = []
     parameter_rows = []
     processed_names = []
-    output_dir = Path("alignment_results")
+    output_dir = Path(__file__).resolve().parent.parent / "alignment_results"
     output_dir.mkdir(exist_ok=True)
     model_names = {
         "Сдвиг": ("translation", ["tx", "ty"]),
@@ -441,7 +441,7 @@ def _(
             gt_data["models"][model_key] = model_gt
         config_data = {
             "image": image_name,
-            "image_path": str(image_path),
+            "image_path": image_path.relative_to(output_dir.parent).as_posix(),
             "scan_size": {"width": int(width), "height": int(height)},
             "bounds": [int(bound_1), int(bound_2)],
             "panels": [
@@ -575,9 +575,11 @@ def _(cv2, models, np, plt, processed_names, results, transformed_points):
 
 
 @app.cell
-def _(metrics, parameters):
-    metrics.to_csv("metrics.csv", index=False)
-    parameters.to_csv("parameters.csv", index=False)
+def _(Path, metrics, parameters):
+    _export_dir = Path(__file__).resolve().parent.parent / "alignment_results"
+    _export_dir.mkdir(exist_ok=True)
+    metrics.to_csv(_export_dir / "metrics.csv", index=False)
+    parameters.to_csv(_export_dir / "parameters.csv", index=False)
     return
 
 

@@ -15,9 +15,9 @@
       "width": 3741,
       "height": 9715
     },
-    "input_scan": "00458u.tif",
-    "input_config": "alignment_results\\00458u_config.json",
-    "input_gt": "alignment_results\\00458u_gt.json",
+    "input_scan": "scans/00458u.tif",
+    "input_config": "alignment_results/00458u_config.json",
+    "input_gt": "alignment_results/00458u_gt.json",
     "estimated_parameters": {
       "B": {
         "tx": -7.080054295046769,
@@ -930,8 +930,8 @@
       "rgb_mae": null,
       "rgb_psnr_db": null
     },
-    "output_color": "reconstruction_results_custom\\real_00458u_l1.png",
-    "output_valid_mask": "reconstruction_results_custom\\real_00458u_l1_mask.png"
+    "output_color": "reconstruction_results_custom/real_00458u_l1.png",
+    "output_valid_mask": "reconstruction_results_custom/real_00458u_l1_mask.png"
   },
   "mi": {
     "criterion": "mi",
@@ -949,9 +949,9 @@
       "width": 3741,
       "height": 9715
     },
-    "input_scan": "00458u.tif",
-    "input_config": "alignment_results\\00458u_config.json",
-    "input_gt": "alignment_results\\00458u_gt.json",
+    "input_scan": "scans/00458u.tif",
+    "input_config": "alignment_results/00458u_config.json",
+    "input_gt": "alignment_results/00458u_gt.json",
     "estimated_parameters": {
       "B": {
         "tx": -6.6376975413945765,
@@ -1936,7 +1936,7 @@
       "rgb_mae": null,
       "rgb_psnr_db": null
     },
-    "output_color": "reconstruction_results_custom\\real_00458u_mi.png",
-    "output_valid_mask": "reconstruction_results_custom\\real_00458u_mi_mask.png"
+    "output_color": "reconstruction_results_custom/real_00458u_mi.png",
+    "output_valid_mask": "reconstruction_results_custom/real_00458u_mi_mask.png"
   }
 }
